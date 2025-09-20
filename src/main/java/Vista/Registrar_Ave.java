@@ -23,6 +23,15 @@ public class Registrar_Ave extends javax.swing.JFrame {
     public Registrar_Ave() {
         initComponents();
         this.setLocationRelativeTo(null);
+        
+        //Especies disponibles
+        Especie.removeAllItems(); // Limpiamos los items por defecto
+        Especie.addItem("Seleccione Especie");
+        Especie.addItem("Ninfa");
+        Especie.addItem("Loro");
+        Especie.addItem("Cantor");
+        //Opción por defecto
+        Especie.setSelectedIndex(0);
     }
     
 
@@ -41,7 +50,6 @@ public class Registrar_Ave extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         Nacimiento = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        Especie = new javax.swing.JTextField();
         Guardar = new javax.swing.JButton();
         Cancelar = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
@@ -49,6 +57,7 @@ public class Registrar_Ave extends javax.swing.JFrame {
         Clase = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
+        Especie = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -103,6 +112,13 @@ public class Registrar_Ave extends javax.swing.JFrame {
 
         jLabel6.setText("Indique si es Padre o Hijo");
 
+        Especie.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        Especie.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EspecieActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -120,8 +136,7 @@ public class Registrar_Ave extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(jLabel5)
                                 .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(Nro_Ave)
-                                .addComponent(Especie, javax.swing.GroupLayout.DEFAULT_SIZE, 129, Short.MAX_VALUE))
+                                .addComponent(Nro_Ave, javax.swing.GroupLayout.DEFAULT_SIZE, 129, Short.MAX_VALUE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(Cancelar)
                                 .addGap(39, 39, 39)
@@ -129,6 +144,7 @@ public class Registrar_Ave extends javax.swing.JFrame {
                         .addContainerGap(49, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(Especie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel6)
                             .addComponent(Clase, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel3)
@@ -192,12 +208,21 @@ public class Registrar_Ave extends javax.swing.JFrame {
     }//GEN-LAST:event_NacimientoActionPerformed
 
     private void GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GuardarActionPerformed
-        if (!"".equals(Clase.getSelectedItem()) || !"".equals(Nro_Ave.getText()) || !"".equals(Nacimiento.getText()) || !"".equals(Especie.getText()) || !"".equals(Jaula.getText())){
+        
+        String especieSeleccionada = Especie.getSelectedItem().toString();
+        //Validación de especie
+        if (especieSeleccionada.equals("Seleccione Especie")){
+            JOptionPane.showMessageDialog(this, "Por favor seleccione una especie valida");
+            return;
+        }//No guardara nada
+        
+        if (!"".equals(Clase.getSelectedItem()) || !"".equals(Nro_Ave.getText()) || !"".equals(Nacimiento.getText()) || !"".equals(Especie.getSelectedItem()) || !"".equals(Jaula.getText())){
             a.setNro(Nro_Ave.getText());
             a.setF_nacimiento(Nacimiento.getText());
-            a.setEspecie(Especie.getText());
+            a.setEspecie(Especie.getSelectedItem().toString());
             a.setJaula(Integer.parseInt(Jaula.getText()));
             a.setClase(Clase.getSelectedItem().toString());
+            
             am.RegistrarAve(a);
             JOptionPane.showMessageDialog(null, "Ave registrada exitosamente");
             this.dispose();
@@ -218,6 +243,11 @@ public class Registrar_Ave extends javax.swing.JFrame {
     private void ClaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClaseActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_ClaseActionPerformed
+
+    private void EspecieActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EspecieActionPerformed
+        // TODO add your handling code here:
+        String seleccion = (String) Especie.getSelectedItem();
+    }//GEN-LAST:event_EspecieActionPerformed
 
     /**
      * @param args the command line arguments
@@ -257,7 +287,7 @@ public class Registrar_Ave extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Cancelar;
     private javax.swing.JComboBox<String> Clase;
-    private javax.swing.JTextField Especie;
+    private javax.swing.JComboBox<String> Especie;
     private javax.swing.JButton Guardar;
     private javax.swing.JTextField Jaula;
     private javax.swing.JTextField Nacimiento;

@@ -28,9 +28,6 @@ public final class Interfaz extends javax.swing.JFrame {
     int total = cm.contarAves();
     DefaultTableModel modelo_p;
     DefaultTableModel modelo_h;
-
-    //Definimos un temporizador para que actulice los datos que mostrara
-    Timer timer;
     
     //Definimos ultimoID para usarlo junto al timer
     private int ultimoID = -1;
@@ -41,20 +38,6 @@ public final class Interfaz extends javax.swing.JFrame {
         ListarCarga();
         ListarCarga_H();
         actualizarContador();
-        //Temporizado que permite actualizar la tabla en timepo real (1s)
-        timer = new Timer(5000, new ActionListener(){
-            @Override
-            public void actionPerformed(ActionEvent e){
-                int nuevoID = ultimoID();
-                if (nuevoID != ultimoID){
-                    ultimoID = nuevoID;
-                }
-                ListarCarga();
-                ListarCarga_H();
-                actualizarContador();
-            }
-        });
-        timer.start();
     }
         //Busca el ultmo ID de la tabla
         public int ultimoID() {
@@ -138,7 +121,7 @@ public final class Interfaz extends javax.swing.JFrame {
         jFrame2 = new javax.swing.JFrame();
         jPanel3 = new javax.swing.JPanel();
         Aniadir = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        Venta = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         Eliminar = new javax.swing.JButton();
@@ -150,6 +133,7 @@ public final class Interfaz extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         Registro_V = new javax.swing.JTable();
         Count = new javax.swing.JLabel();
+        Recargar = new javax.swing.JButton();
 
         jMenu1.setText("jMenu1");
 
@@ -186,10 +170,10 @@ public final class Interfaz extends javax.swing.JFrame {
             }
         });
 
-        jButton2.setText("Registrar Venta");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        Venta.setText("Registrar Venta");
+        Venta.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                VentaActionPerformed(evt);
             }
         });
 
@@ -327,6 +311,13 @@ public final class Interfaz extends javax.swing.JFrame {
 
         TabbedPanel.addTab("Ventas", jScrollPane2);
 
+        Recargar.setText("Actualizar Lista");
+        Recargar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RecargarActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -334,15 +325,17 @@ public final class Interfaz extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(Aniadir)
-                .addGap(45, 45, 45)
-                .addComponent(jButton2)
-                .addGap(76, 76, 76)
+                .addGap(18, 18, 18)
+                .addComponent(Venta)
+                .addGap(18, 18, 18)
                 .addComponent(jButton3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 93, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addComponent(jButton4)
-                .addGap(48, 48, 48)
+                .addGap(18, 18, 18)
                 .addComponent(Eliminar)
-                .addGap(37, 37, 37))
+                .addGap(26, 26, 26)
+                .addComponent(Recargar)
+                .addContainerGap(94, Short.MAX_VALUE))
             .addComponent(TabbedPanel)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -355,10 +348,11 @@ public final class Interfaz extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Aniadir)
-                    .addComponent(jButton2)
+                    .addComponent(Venta)
                     .addComponent(jButton4)
                     .addComponent(jButton3)
-                    .addComponent(Eliminar))
+                    .addComponent(Eliminar)
+                    .addComponent(Recargar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(TabbedPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 331, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -386,12 +380,12 @@ public final class Interfaz extends javax.swing.JFrame {
         registrar.setLocationRelativeTo(null); 
     }//GEN-LAST:event_AniadirActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void VentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VentaActionPerformed
         // TODO add your handling code here:
         Documento doc = new Documento();
         doc.setVisible(true);            
         doc.setLocationRelativeTo(null);
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_VentaActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
@@ -454,6 +448,12 @@ public final class Interfaz extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_Registro_HMouseClicked
 
+    private void RecargarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RecargarActionPerformed
+        ListarCarga();
+        ListarCarga_H();
+        actualizarContador();
+    }//GEN-LAST:event_RecargarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -493,11 +493,12 @@ public final class Interfaz extends javax.swing.JFrame {
     private javax.swing.JButton Aniadir;
     private javax.swing.JLabel Count;
     private javax.swing.JButton Eliminar;
+    private javax.swing.JButton Recargar;
     private javax.swing.JTable Registro_H;
     private javax.swing.JTable Registro_P;
     private javax.swing.JTable Registro_V;
     private javax.swing.JTabbedPane TabbedPanel;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton Venta;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JFrame jFrame1;
